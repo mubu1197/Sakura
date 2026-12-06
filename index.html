@@ -1,1 +1,346 @@
-﻿<!DOCTYPE html><html><head><meta charset="utf-8"><title>Sakura</title></head><body></body></html>
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>천화앵정 — 백 번째 봄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6f2;--paper2:#f5ebee;--card:#fffdfb;--line:#ecd9df;
+  --ink:#3b2b36;--text:#5a4852;--mute:#8f7a85;
+  --sakura:#f0b3c4;--rose:#c95a7d;--deep:#8e3a5c;--sky:#6a8cc6;
+  --serif:'Gowun Batang',serif;--sans:'Gowun Dodum','Noto Sans KR',sans-serif;--latin:'Cormorant Garamond',serif;
+  --pad:clamp(18px,6vw,96px)
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--paper);color:var(--text);font:16px/1.85 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+body.locked{overflow:hidden}
+
+/* 꽃잎 */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:8}
+
+/* 입장 화면 */
+#splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;
+  background:radial-gradient(ellipse at 50% 40%,#fff 0,#fbe9ef 45%,#f1cfdb 100%);transition:opacity 1.1s ease,visibility 1.1s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .en{font:italic 500 clamp(16px,2.2vw,22px) var(--latin);letter-spacing:.35em;color:var(--rose)}
+#splash .logo{font:700 clamp(44px,9vw,92px)/1.1 var(--serif);color:var(--ink);letter-spacing:.12em;margin:4px 0 10px}
+#splash .sub{color:var(--mute);font-size:15px}
+#enter{margin-top:38px;padding:12px 40px;border:1px solid var(--rose);border-radius:99px;background:transparent;color:var(--deep);letter-spacing:.2em;transition:background .3s,color .3s}
+#enter:hover{background:var(--rose);color:#fff}
+
+/* 내비 */
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:clamp(14px,3vw,34px);height:64px;padding:0 var(--pad);
+  background:rgba(251,246,242,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav b{font:700 19px var(--serif);color:var(--ink);letter-spacing:.1em;margin-right:auto}
+nav b i{font:italic 500 15px var(--latin);color:var(--rose);letter-spacing:.15em;margin-left:8px}
+nav a{font-size:15px;color:var(--mute);position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1px;background:var(--rose);transition:left .25s,right .25s}
+nav a:hover{color:var(--deep)}nav a:hover::after{left:0;right:0}
+
+/* 헤더 */
+header{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
+  padding:clamp(70px,12vh,130px) var(--pad) 120px;
+  background:radial-gradient(ellipse 48% 26% at 50% 27%,rgba(28,22,66,.5) 0,rgba(28,22,66,0) 100%),linear-gradient(180deg,rgba(20,30,70,.28) 0%,rgba(20,30,70,0) 38%,rgba(251,246,242,0) 70%,var(--paper) 100%),url("img/header.webp") center 30%/cover}
+header .s{font:italic 500 clamp(15px,1.8vw,20px) var(--latin);letter-spacing:.4em;color:#fff;text-shadow:0 1px 12px rgba(30,30,80,.5)}
+h1{font:700 clamp(42px,8vw,96px)/1.1 var(--serif);color:#fff;letter-spacing:.14em;margin:10px 0 18px;text-shadow:0 4px 30px rgba(40,30,90,.55)}
+header .d{max-width:620px;color:#fff;font-size:clamp(15px,1.6vw,18px);text-shadow:0 1px 14px rgba(30,30,80,.7)}
+.scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:var(--deep);font:italic 500 14px var(--latin);letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* 섹션 공통 */
+section{max-width:1160px;margin:auto;padding:88px var(--pad)}
+.eyebrow{font:italic 500 16px var(--latin);color:var(--rose);letter-spacing:.3em;text-transform:uppercase}
+h2{font:700 clamp(28px,4.2vw,40px)/1.3 var(--serif);color:var(--ink);margin:4px 0 14px}
+h2::after{content:"";display:block;width:44px;height:2px;margin-top:14px;background:linear-gradient(90deg,var(--rose),var(--sakura))}
+.lead{max-width:680px;font-size:17px;color:var(--text);margin-bottom:40px}
+h3{font:700 20px var(--serif);color:var(--ink)}
+ul.dot{list-style:none;padding:0}
+ul.dot li{position:relative;padding-left:22px;margin:8px 0}
+ul.dot li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:9px;border-radius:9px 0;background:var(--sakura);transform:rotate(45deg)}
+.divider{height:1px;max-width:1160px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+/* 세계: 세 계절 */
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.season{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;box-shadow:0 10px 30px -18px rgba(142,58,92,.35);overflow:hidden}
+.season .n{position:absolute;right:18px;top:6px;font:italic 500 70px/1 var(--latin);color:var(--paper2)}
+.season h3{position:relative;margin-bottom:10px}
+.season ul{position:relative;font-size:15px}
+.season.peak{background:linear-gradient(160deg,#fff 0,#fdeef3 100%);border-color:var(--sakura)}
+
+/* 백 년 전 */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.pic{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(80,40,90,.55);aspect-ratio:4/5}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 8s ease}
+.pic:hover img{transform:scale(1.06)}
+.facts{display:grid;gap:14px}
+.fact{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.fact b{font:700 15px var(--serif);color:var(--deep)}
+.fact p{font-size:15px}
+
+/* 신목무녀 */
+#miko{max-width:none;background:linear-gradient(180deg,var(--paper) 0,#f6e4ea 50%,var(--paper) 100%)}
+#miko .in{max-width:968px;margin:auto;text-align:center}
+#miko h2::after{margin-left:auto;margin-right:auto}
+#miko .lead{margin-left:auto;margin-right:auto}
+.quote{font:400 clamp(19px,2.3vw,24px)/1.8 var(--serif);color:var(--ink);margin:0 auto 46px;max-width:640px}
+.quote::before,.quote::after{color:var(--sakura);font-size:1.4em}
+.quote::before{content:"「 "}.quote::after{content:" 」"}
+.traits{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;text-align:left}
+.trait{flex:1 1 250px;max-width:300px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:20px}
+.trait b{display:block;font:700 15px var(--serif);color:var(--rose);margin-bottom:6px;letter-spacing:.05em}
+.trait p{font-size:14.5px}
+
+/* 네 세력 */
+.ftabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:26px}
+.ftab{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 20px 18px;color:var(--text);transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
+.ftab::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.ftab .hz{font:13px var(--serif);color:var(--mute);letter-spacing:.2em}
+.ftab .nm{display:block;font:700 22px var(--serif);color:var(--ink);margin:2px 0 6px}
+.ftab .tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.ftab:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--c)}
+.ftab[aria-selected=true]{border-color:var(--c);box-shadow:0 14px 34px -16px var(--c)}
+#fpanel{border-radius:22px;padding:clamp(22px,4vw,44px);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 9%,#fff) 0,var(--card) 60%);border:1px solid color-mix(in srgb,var(--c) 35%,#fff);animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+#fpanel .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+#fpanel h3{font-size:30px;color:var(--c)}
+#fpanel .meta{font-size:14px;color:var(--mute)}
+#fpanel .one{font:400 18px var(--serif);color:var(--ink);margin-bottom:22px}
+#fpanel dl{display:grid;grid-template-columns:120px 1fr;gap:12px 18px}
+#fpanel dt{font:700 15px var(--serif);color:var(--c)}
+#fpanel dd{margin:0;font-size:15px}
+#fpanel dd.you{padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--ink)}
+
+/* 관계 */
+.rels{display:grid;gap:12px}
+.rel{display:grid;grid-template-columns:minmax(200px,1.1fr) 120px 2fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 15px var(--serif);color:var(--ink)}
+.pair i{width:10px;height:10px;border-radius:10px;background:var(--c);display:inline-block}
+.pair .x{color:var(--sakura);font-weight:400}
+.kind{font-size:13px;text-align:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--deep);background:var(--paper2)}
+.rel p{font-size:15px}
+
+footer{text-align:center;padding:60px 20px 70px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer i{display:block;font:italic 500 16px var(--latin);color:var(--rose);letter-spacing:.3em;margin-bottom:4px}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}.pic{aspect-ratio:16/11}
+  .fact{grid-template-columns:1fr;gap:2px}
+  #fpanel dl{grid-template-columns:1fr;gap:2px 0}#fpanel dd{margin-bottom:10px}
+  .rel{grid-template-columns:1fr;gap:8px}.kind{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<div id="splash" role="dialog" aria-label="천화앵정 입장">
+  <div class="en">The Hundredth Spring</div>
+  <div class="logo">천화앵정</div>
+  <div class="sub">백 년에 한 번, 신목이 만개하는 봄</div>
+  <button id="enter">꽃길로 들어서기</button>
+</div>
+
+<nav>
+  <b>천화앵정<i>Sakura</i></b>
+  <a href="#world">세계</a>
+  <a href="#past">백 년 전</a>
+  <a href="#miko">신목무녀</a>
+  <a href="#factions">네 세력</a>
+  <a href="#relations">세력 관계</a>
+</nav>
+
+<header>
+  <p class="s">THE HUNDREDTH SPRING</p>
+  <h1>천화앵정</h1>
+  <p class="d">천 년을 넘게 산 신목이 백 년 만에 만개하는 해.<br>그 끝에 피어날 단 한 송이를 두고, 네 세력이 움직이기 시작합니다.</p>
+  <a class="scroll" href="#world">scroll</a>
+</header>
+
+<section id="world">
+  <p class="eyebrow">The World</p>
+  <h2>신목 아래의 세계</h2>
+  <p class="lead">세계의 중심에는 천 년을 넘게 산 거대한 벚나무, 신목(神木)이 서 있습니다. 올해는 신목이 100년에 한 번 만개하는 해이고, 네 세력이 그 끝에 피어날 꽃 한 송이 '천화앵정'을 두고 다툽니다.</p>
+  <div class="seasons">
+    <article class="season">
+      <span class="n">I</span>
+      <h3>평범한 봄의 벚꽃</h3>
+      <ul class="dot">
+        <li>신목은 매년 봄 꽃을 피우고, 흩날린 꽃잎에는 약한 영기가 깃들어 있어요.</li>
+        <li>사람들은 꽃잎을 모아 부적, 영약, 결계의 재료로 써요. 꽃잎은 이 땅의 생활과 경제를 떠받치는 자원이에요.</li>
+        <li>꽃잎 유통은 현재 금란상회가 사실상 독점하고 있어요.</li>
+      </ul>
+    </article>
+    <article class="season peak">
+      <span class="n">II</span>
+      <h3>100년째 봄: 만개와 천화앵정</h3>
+      <ul class="dot">
+        <li>신목이 영기로 가득한 꽃을 만개시켜요. 땅 전체의 영기가 들끓어 요괴가 활발해지고, 주술이 평소보다 강해져요.</li>
+        <li>만개가 절정에 이르는 밤, 신목은 '천화앵정' 한 송이를 피워요. 꽃을 손에 넣은 자는 반신에 가까운 힘을 얻어요.</li>
+        <li>그 힘은 다음 100년에 걸쳐 서서히 빠져나가요. 그래서 이전 소유자의 세력은 늘 다음 쟁탈전에 다시 뛰어들어요.</li>
+      </ul>
+    </article>
+    <article class="season">
+      <span class="n">III</span>
+      <h3>꽃을 꺾는 규칙</h3>
+      <ul class="dot">
+        <li>천화앵정이 어느 가지에 맺힐지는 신목의 수호령만 알아요. 그 수호령은 신목무녀의 몸 안에 깃들어 있어요.</li>
+        <li>꽃은 만개의 밤, 단 하룻밤만 피어 있어요. 그 밤이 지나면 다음 100년을 기다려야 해요.</li>
+        <li>그래서 쟁탈전은 신목무녀를 누가 손에 넣느냐의 싸움이기도 해요.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="past">
+  <div class="split">
+    <div class="pic"><img src="img/shinmok.webp" alt="뿌리가 바위를 감싼 거대한 벚나무 신목" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">A Hundred Years Ago</p>
+      <h2>백 년 전 쟁탈전</h2>
+      <p class="lead" style="margin-bottom:20px">지난 만개의 승자는 금란상회를 세운 상인 '초대 회주'였습니다. 이 한 번의 승리가 지금 네 세력이 다투는 이유를 거의 다 만들었습니다.</p>
+      <div class="facts">
+        <div class="fact"><b>승자</b><p>초대 회주는 천화앵정을 먹고 반신에 가까운 존재가 됐어요. 그 힘으로 꽃잎 유통을 장악하고 상회를 세웠지만, 이미 나이가 든 몸이라 결국 노환으로 세상을 떠났어요.</p></div>
+        <div class="fact"><b>손녀</b><p>지금의 금란상회 회주는 초대 회주의 손녀로, 20대 중후반이에요.</p></div>
+        <div class="fact"><b>오니와 수인</b><p>초대 회주는 꽃의 힘으로 오니와 수인의 혈통에 '봉인'을 걸었어요. 인간 중심의 질서가 100년 동안 이어졌고, 꽃의 힘이 바닥나는 지금 봉인도 함께 약해지고 있어요.</p></div>
+        <div class="fact"><b>신목 아래의 피</b><p>쟁탈전의 마지막 밤마다 신목 아래에서 많은 사람이 죽었어요. 100년 전도 예외는 아니었어요.</p></div>
+        <div class="fact"><b>지켜본 자</b><p>신목무녀는 그 밤을, 그리고 그 전의 모든 쟁탈전을 지켜봤어요.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="miko">
+  <div class="in">
+    <p class="eyebrow">The Shrine Maiden</p>
+    <h2>신목무녀</h2>
+    <p class="quote">수천 년 전부터 같은 한 사람. 천화앵정이 어디에 피는지 아는 유일한 존재.</p>
+    <div class="traits">
+      <div class="trait"><b>모습</b><p>20대 초반의 앳된 소녀로 보여요. 수호령이 깃든 뒤로 늙지도 죽지도 않게 됐어요.</p></div>
+      <div class="trait"><b>계약</b><p>신목의 수호령에게 가호를 받는 대신, 신목을 계속 돌보며 살아가요.</p></div>
+      <div class="trait"><b>능력</b><p>신목의 숨결을 느끼고, 꽃잎에 깃든 영기를 다루고, 천화앵정이 맺힐 가지를 알아요.</p></div>
+      <div class="trait"><b>입장</b><p>어느 세력에도 속하지 않고 신목을 모시는 작은 신사에서 지내요. 네 세력은 저마다 보호를 명목으로 그녀를 데려가려 해요.</p></div>
+      <div class="trait"><b>수천 년의 기억</b><p>수십 번의 쟁탈전과 그 끝을 모두 봤어요. 초대 회주가 꽃을 먹던 밤도, 그 뒤의 100년도 기억해요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="factions">
+  <p class="eyebrow">Four Factions</p>
+  <h2>네 세력</h2>
+  <p class="lead">네 세력은 성향이 뚜렷하게 갈리고, 등장인물은 모두 여성입니다. 당신은 어느 세력에든 들어갈 수 있고, 어디에 들어가든 그 세력의 일원으로 녹아들게 됩니다.</p>
+  <div class="ftabs" id="ftabs" role="tablist" aria-label="세력 고르기"></div>
+  <div id="fpanel" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<div class="divider"></div>
+
+<section id="relations">
+  <p class="eyebrow">Relations</p>
+  <h2>세력 관계</h2>
+  <p class="lead">세 세력은 서로 경쟁하고, 혈월교단이 날뛸 때만 잠깐 손을 잡습니다.</p>
+  <div class="rels" id="rels"></div>
+</section>
+
+<footer><i>The Hundredth Spring</i>천화앵정 · 백 번째 봄</footer>
+
+<script>
+const F={
+  geum:{nm:"금란상회",hz:"金蘭商會",c:"#b8862b",race:"인간",tag:"지독한 실리파",
+    one:"100년 전 승자가 세운 상회. 모든 것에 값을 매겨요.",
+    rows:[["수장","초대 회주의 손녀인 현 회주. 20대 중후반으로, 할아버지가 세운 상회를 물려받아 이끌고 있어요."],
+      ["구조","회주 아래 여러 상단 가문이 합의체를 이뤄요. 회주의 권위는 절대적이지만, 가문들은 저마다 셈을 해요."],
+      ["힘","돈, 꽃잎 유통망, 용병, 고용된 주술사. 직접 싸우기보다 사고, 빌려주고, 끊어서 이겨요."],
+      ["천화앵정으로","꽃을 다시 손에 넣어 상회의 패권을 다음 100년으로 이어 가려 해요. 이득이 된다면 어느 세력과도 손잡고, 이득이 다하면 바로 버려요."]],
+    you:"능력만 증명하면 출신을 묻지 않아요. 거래와 계약을 성사시킬수록 지위가 올라가요."},
+  baek:{nm:"백귀야행",hz:"百鬼夜行",c:"#4b55a8",race:"오니·수인",tag:"정의로운 장난꾸러기",
+    one:"여기저기 사고를 치고 다니지만, 목적만큼은 분명한 의적 집단이에요.",
+    rows:[["수장","'야행주(夜行主)'라 불리는 구미호. 평소에는 모습을 드러내지 않다가, 큰 일이 벌어지는 밤에만 요괴들의 행렬 앞에 선두로 나타나요."],
+      ["야행주의 사정","오래된 혈통일수록 봉인이 깊어서, 봉인으로 가장 많은 힘을 잃은 요괴 중 하나예요. 100년 전 초대 회주에게 진 기억을 가지고 있어요."],
+      ["구조","본거지가 드러나지 않은 점조직. 각 조는 가면과 표식으로만 연락하고, 서로의 얼굴을 모르는 경우도 많아요."],
+      ["힘","봉인 아래에서도 살아남은 옛 주술. 환술, 둔갑, 식신 부리기. 숨고 속이고 빠져나가는 데 능해요."],
+      ["행동","금란상회의 창고를 털어 꽃잎을 가난한 이들에게 뿌리고, 거만한 자들을 골탕 먹여요. 장난이 지나쳐 분탕이 될 때도 많아요."],
+      ["천화앵정으로","초대 회주가 건 봉인을 완전히 풀어 오니와 수인의 힘을 되찾으려 해요. 복수가 아니라 해방이 목적이에요."]],
+    you:"가면을 받고 의적의 일원이 돼요. 습격과 장난 속에서 동료들과 가까워지고, 공을 세우면 야행주를 직접 만날 수 있어요."},
+  mong:{nm:"몽환백화",hz:"夢幻百花",c:"#2f9384",race:"인간·오니",tag:"선한 야망가",
+    one:"기본적으로 선한 조직이지만, 선을 이루려면 힘이 필요하다고 믿어요.",
+    rows:[["구조","요양원, 고아원, 떠돌이 쉼터를 운영해요. 인간과 오니가 함께 있는 거의 유일한 곳이에요. 정점에는 '꿈지기'라 불리는 수장이 있어요."],
+      ["힘","꿈 주술. 악몽을 거두고 상처 입은 마음을 치유해요. 구원받은 사람이 많아 민심을 가장 크게 얻고 있어요."],
+      ["천화앵정으로","꽃의 힘으로 금란상회를 대신할 새 질서가 되려 해요. 돈이 아니라 선의가 다스리는 세상이 이들의 야망이에요."],
+      ["조직의 이익","순수한 자선만 하지는 않아요. 후원금, 영향력, 신도를 꾸준히 모으고, 목적을 위해서라면 어느 정도 타협도 해요."]],
+    you:"사람을 돕는 일에서 시작해, 그 선의를 지키기 위해 힘을 쥐는 길로 나아가요."},
+  hyeol:{nm:"혈월교단",hz:"血月敎團",c:"#b8283f",race:"혼합",tag:"분탕 + 관심종자",
+    one:"앞에서 대놓고 온갖 나쁜 짓을 저지르는 이단 교단. 이 세계의 확실한 악역이에요.",
+    rows:[["교리","\"천화앵정을 얻어 신목을 베면 붉은 달이 뜨고 새 세상이 온다.\" 근거 없는 예언이고, 실제로 붉은 달이 뜨는 일은 없어요. 교단은 이 말로 신도를 모아요."],
+      ["구조","인간, 오니, 수인이 섞여 있어요. 교주를 정점으로, 예언에 홀린 신도와 그냥 난장판이 좋아서 온 자들이 함께 있어요."],
+      ["행동","습격, 방화, 납치, 사기 포교. 눈에 띄는 걸 무엇보다 좋아해서, 일을 벌일 때도 최대한 요란하게 벌여요."],
+      ["천화앵정으로","백 년에 한 번 오는 가장 큰 무대에서 가장 큰 사고를 치는 것. 겉으로 내세우는 목표는 신목을 베어 붉은 달을 띄우는 거예요."]],
+    you:"판을 엎는 쪽에 서요. 다른 세 세력 모두를 적으로 돌리고 마음껏 날뛸 수 있어요."}
+};
+const ORDER=["geum","baek","mong","hyeol"];
+const $=id=>document.getElementById(id);
+
+// 세력 탭
+$('ftabs').innerHTML=ORDER.map(k=>{const f=F[k];return `<button class="ftab" role="tab" data-k="${k}" style="--c:${f.c}" aria-selected="false"><span class="hz">${f.hz}</span><span class="nm">${f.nm}</span><span class="tag">${f.tag}</span></button>`}).join('');
+function showFaction(k){
+  const f=F[k];
+  document.querySelectorAll('.ftab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));
+  const p=$('fpanel');p.style.setProperty('--c',f.c);
+  p.innerHTML=`<div class="top"><h3>${f.nm}</h3><span class="meta">${f.hz} · 중심 종족 ${f.race}</span></div><p class="one">${f.one}</p><dl>${f.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}<dt>이 세력에 들어가면</dt><dd class="you">${f.you}</dd></dl>`;
+  p.style.animation='none';p.offsetHeight;p.style.animation='';
+}
+$('ftabs').addEventListener('click',e=>{const b=e.target.closest('.ftab');if(b)showFaction(b.dataset.k)});
+showFaction('geum');
+
+// 관계
+const MIKO={nm:"신목무녀",c:"#e08aa6"};
+const dot=k=>{const f=k=="miko"?MIKO:F[k];return `<span><i style="--c:${f.c}"></i> ${f.nm}</span>`};
+const R=[
+  [["geum","baek"],"숙적","봉인을 건 쪽과 봉인당한 쪽. 창고를 터는 쪽과 털리는 쪽."],
+  [["geum","mong"],"겉으로 협력","상회는 몽환백화에 돈을 대지만, 몽환백화는 상회의 자리를 노려요."],
+  [["mong","baek"],"같은 선, 다른 길","위에서부터 고칠지, 당장 풀어 줄지."],
+  [["hyeol","*"],"공공의 적","신목을 베면 모두가 잃어요."],
+  [["*","miko"],"모두의 표적","무녀를 손에 넣어야 꽃의 위치를 알 수 있어요."]
+];
+$('rels').innerHTML=R.map(([[a,b],kind,t])=>{
+  const side=x=>x=="*"?(a=="hyeol"?"<span>나머지 셋</span>":"<span>네 세력</span>"):dot(x);
+  return `<div class="rel"><div class="pair">${side(a)}<span class="x">↔</span>${side(b)}</div><span class="kind">${kind}</span><p>${t}</p></div>`}).join('');
+
+// 입장
+$('enter').addEventListener('click',()=>{$('splash').classList.add('out');document.body.classList.remove('locked');burst()});
+
+// 꽃잎
+const cv=$('petals'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,P=[];
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',size);size();
+const COLS=['#f7c6d4','#f2b0c3','#fbdbe4','#eea2b8'];
+function petal(top){return{x:Math.random()*W,y:top?-20*devicePixelRatio:Math.random()*H,s:(6+Math.random()*8)*devicePixelRatio,vy:(.5+Math.random()*.9)*devicePixelRatio,vx:(.3+Math.random()*.7)*devicePixelRatio,r:Math.random()*6.28,vr:(Math.random()-.5)*.04,w:Math.random()*6.28,c:COLS[Math.random()*COLS.length|0]}}
+for(let i=0;i<34;i++)P.push(petal());
+function burst(){for(let i=0;i<40;i++)P.push(petal(true))}
+function draw(p){
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.abs(Math.sin(p.w))*.6+.4);
+  cx.fillStyle=p.c;cx.globalAlpha=.85;cx.beginPath();
+  cx.moveTo(0,-p.s);cx.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.6,p.s*.7,0,p.s);cx.bezierCurveTo(-p.s*.6,p.s*.7,-p.s*.9,-p.s*.6,0,-p.s);
+  cx.fill();cx.restore();
+}
+function tick(){
+  cx.clearRect(0,0,W,H);
+  P=P.filter(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.w)*.6;p.r+=p.vr;p.w+=.02;draw(p);return p.y<H+30&&p.x<W+30});
+  while(P.length<34)P.push(petal(true));
+  requestAnimationFrame(tick);
+}
+if(!still)tick();
+</script>
+</body>
+</html>
