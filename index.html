@@ -23,7 +23,7 @@ button{font:inherit;cursor:pointer}
 body.locked{overflow:hidden}
 
 /* 꽃잎 */
-#petals{position:fixed;inset:0;pointer-events:none;z-index:8}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 
 /* 입장 화면 */
 #splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;
@@ -97,25 +97,44 @@ ul.dot li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;heig
 .trait b{display:block;font:700 15px var(--serif);color:var(--rose);margin-bottom:6px;letter-spacing:.05em}
 .trait p{font-size:14.5px}
 
-/* 네 세력 */
-.ftabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:26px}
-.ftab{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 20px 18px;color:var(--text);transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
-.ftab::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
-.ftab .hz{font:13px var(--serif);color:var(--mute);letter-spacing:.2em}
-.ftab .nm{display:block;font:700 22px var(--serif);color:var(--ink);margin:2px 0 6px}
-.ftab .tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
-.ftab:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--c)}
-.ftab[aria-selected=true]{border-color:var(--c);box-shadow:0 14px 34px -16px var(--c)}
-#fpanel{border-radius:22px;padding:clamp(22px,4vw,44px);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 9%,#fff) 0,var(--card) 60%);border:1px solid color-mix(in srgb,var(--c) 35%,#fff);animation:fade .45s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-#fpanel .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
-#fpanel h3{font-size:30px;color:var(--c)}
-#fpanel .meta{font-size:14px;color:var(--mute)}
-#fpanel .one{font:400 18px var(--serif);color:var(--ink);margin-bottom:22px}
-#fpanel dl{display:grid;grid-template-columns:120px 1fr;gap:12px 18px}
-#fpanel dt{font:700 15px var(--serif);color:var(--c)}
-#fpanel dd{margin:0;font-size:15px}
-#fpanel dd.you{padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--ink)}
+/* 세력 엠블럼 */
+.emb{display:block;aspect-ratio:1;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.emb.none{-webkit-mask:none;mask:none;border-radius:50%;container-type:inline-size;display:grid;place-items:center;
+  background:radial-gradient(circle,var(--c) 0 40%,transparent 40.5% 52%,var(--c) 52.5% 56%,transparent 56.5%)}
+.emb.none::after{content:"血月";font:700 15cqw/1 var(--serif);color:#fff;letter-spacing:.05em}
+
+/* 네 세력: 개요 */
+.erow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ecard{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 14px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s}
+.ecard .emb{width:min(132px,72%);margin-bottom:16px;transition:transform .5s}
+.ecard .hz{font:13px var(--serif);color:var(--mute);letter-spacing:.25em}
+.ecard .nm{font:700 22px var(--serif);color:var(--ink);margin:2px 0 8px}
+.tag{display:inline-block;font-size:13px;padding:2px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.ecard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 18px 36px -20px var(--c)}
+.ecard:hover .emb{transform:rotate(-6deg) scale(1.05)}
+
+/* 네 세력: 세력별 섹션 */
+.faction{max-width:none;padding:100px var(--pad);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 8%,var(--paper)) 0,var(--paper) 70%);border-top:1px solid color-mix(in srgb,var(--c) 25%,var(--paper))}
+.faction .in{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:clamp(28px,6vw,72px);align-items:start}
+.faction.rev .in{grid-template-columns:1fr minmax(220px,320px)}
+.faction.rev .side{order:2}
+.faction .side{position:sticky;top:100px;text-align:center}
+.faction .side .emb{width:100%;max-width:280px;margin:0 auto 18px;filter:drop-shadow(0 12px 22px color-mix(in srgb,var(--c) 30%,transparent))}
+.faction .side .hz{font:16px var(--serif);letter-spacing:.5em;color:var(--c)}
+.faction .side .race{font-size:14px;color:var(--mute);margin-top:4px}
+.faction .eyebrow{color:var(--c)}
+.faction h2{color:var(--ink)}
+.faction h2::after{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 30%,#fff))}
+.faction .one{font:400 19px/1.8 var(--serif);color:var(--ink);margin:4px 0 0}
+.vignette{margin:30px 0 34px;padding:24px 28px;border-left:3px solid var(--c);background:rgba(255,255,255,.65);border-radius:0 16px 16px 0;font:400 16px/2.05 var(--serif);color:var(--ink)}
+.vignette p+p{margin-top:.55em}
+.faction dl{display:grid;grid-template-columns:120px 1fr;gap:14px 20px}
+.faction dt{font:700 15px var(--serif);color:var(--c)}
+.faction dd{margin:0;font-size:15.5px}
+.faction .you{margin-top:28px;padding:18px 22px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);color:var(--ink)}
+.faction .you b{display:block;font:700 15px var(--serif);color:var(--c);margin-bottom:4px}
+.faction .up{display:inline-block;margin-top:26px;font-size:14px;color:var(--mute)}
+.faction .up:hover{color:var(--c)}
 
 /* 관계 */
 .rels{display:grid;gap:12px}
@@ -132,7 +151,13 @@ footer i{display:block;font:italic 500 16px var(--latin);color:var(--rose);lette
 @media (max-width:760px){
   .split{grid-template-columns:1fr}.pic{aspect-ratio:16/11}
   .fact{grid-template-columns:1fr;gap:2px}
-  #fpanel dl{grid-template-columns:1fr;gap:2px 0}#fpanel dd{margin-bottom:10px}
+  .erow{grid-template-columns:repeat(2,1fr);gap:12px}
+  .faction{padding:72px var(--pad)}
+  .faction .in,.faction.rev .in{grid-template-columns:1fr;gap:18px}
+  .faction .side,.faction.rev .side{position:static;order:0}
+  .faction .side .emb{max-width:170px}
+  .faction dl{grid-template-columns:1fr;gap:2px 0}.faction dd{margin-bottom:12px}
+  .vignette{padding:18px 18px}
   .rel{grid-template-columns:1fr;gap:8px}.kind{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -163,6 +188,7 @@ footer i{display:block;font:italic 500 16px var(--latin);color:var(--rose);lette
   <p class="d">천 년을 넘게 산 신목이 백 년 만에 만개하는 해.<br>그 끝에 피어날 단 한 송이를 두고, 네 세력이 움직이기 시작합니다.</p>
   <a class="scroll" href="#world">scroll</a>
 </header>
+
 
 <section id="world">
   <p class="eyebrow">The World</p>
@@ -238,11 +264,10 @@ footer i{display:block;font:italic 500 16px var(--latin);color:var(--rose);lette
   <p class="eyebrow">Four Factions</p>
   <h2>네 세력</h2>
   <p class="lead">네 세력은 성향이 뚜렷하게 갈리고, 등장인물은 모두 여성입니다. 당신은 어느 세력에든 들어갈 수 있고, 어디에 들어가든 그 세력의 일원으로 녹아들게 됩니다.</p>
-  <div class="ftabs" id="ftabs" role="tablist" aria-label="세력 고르기"></div>
-  <div id="fpanel" role="tabpanel" aria-live="polite"></div>
+  <div class="erow" id="erow"></div>
 </section>
 
-<div class="divider"></div>
+<div id="fsecs"></div>
 
 <section id="relations">
   <p class="eyebrow">Relations</p>
@@ -255,14 +280,21 @@ footer i{display:block;font:italic 500 16px var(--latin);color:var(--rose);lette
 
 <script>
 const F={
-  geum:{nm:"금란상회",hz:"金蘭商會",c:"#b8862b",race:"인간",tag:"지독한 실리파",
+  geum:{nm:"금란상회",hz:"金蘭商會",c:"#b8862b",race:"인간",tag:"지독한 실리파",ic:"img/emblem-geum.png",
+    tale:["회주는 장부를 덮고 찻잔을 들었다. 차는 이미 식어 있었다.",
+      "\"무녀님이 초대장을 펴 보지도 않으셨다고?\"",
+      "심부름꾼이 고개를 숙였다. 회주는 화를 내지 않았다. 대신 장부를 다시 펴고, 다음 달 신사로 올라가는 쌀 수레 값을 한 줄 고쳐 적었다. \"그럼 다음엔 펴 보시게 해야지.\"",
+      "할아버지는 꽃 한 송이로 백 년을 샀다. 그녀는 그 백 년을 단 하루도 깎아 줄 생각이 없었다."],
     one:"100년 전 승자가 세운 상회. 모든 것에 값을 매겨요.",
     rows:[["수장","초대 회주의 손녀인 현 회주. 20대 중후반으로, 할아버지가 세운 상회를 물려받아 이끌고 있어요."],
       ["구조","회주 아래 여러 상단 가문이 합의체를 이뤄요. 회주의 권위는 절대적이지만, 가문들은 저마다 셈을 해요."],
       ["힘","돈, 꽃잎 유통망, 용병, 고용된 주술사. 직접 싸우기보다 사고, 빌려주고, 끊어서 이겨요."],
       ["천화앵정으로","꽃을 다시 손에 넣어 상회의 패권을 다음 100년으로 이어 가려 해요. 이득이 된다면 어느 세력과도 손잡고, 이득이 다하면 바로 버려요."]],
     you:"능력만 증명하면 출신을 묻지 않아요. 거래와 계약을 성사시킬수록 지위가 올라가요."},
-  baek:{nm:"백귀야행",hz:"百鬼夜行",c:"#4b55a8",race:"오니·수인",tag:"정의로운 장난꾸러기",
+  baek:{nm:"백귀야행",hz:"百鬼夜行",c:"#4b55a8",race:"오니·수인",tag:"정의로운 장난꾸러기",ic:"img/emblem-baek.png",
+    tale:["창고 자물쇠는 생각보다 싱겁게 열렸다. 꼬리를 미처 감추지 못한 막내가 먼저 들어가 꽃잎 자루를 등에 졌다.",
+      "\"한 자루씩만. 욕심내면 걸려.\" 여우 가면을 쓴 조장이 낮게 일렀다.",
+      "그날 밤 아랫마을 지붕마다 꽃잎이 한 줌씩 떨어졌다. 상회 창고 문짝에는 먹으로 그린 여우 얼굴이 웃고 있었고, 이튿날 경비들은 그걸 지우느라 반나절을 버렸다."],
     one:"여기저기 사고를 치고 다니지만, 목적만큼은 분명한 의적 집단이에요.",
     rows:[["수장","'야행주(夜行主)'라 불리는 구미호. 평소에는 모습을 드러내지 않다가, 큰 일이 벌어지는 밤에만 요괴들의 행렬 앞에 선두로 나타나요."],
       ["야행주의 사정","오래된 혈통일수록 봉인이 깊어서, 봉인으로 가장 많은 힘을 잃은 요괴 중 하나예요. 100년 전 초대 회주에게 진 기억을 가지고 있어요."],
@@ -271,14 +303,21 @@ const F={
       ["행동","금란상회의 창고를 털어 꽃잎을 가난한 이들에게 뿌리고, 거만한 자들을 골탕 먹여요. 장난이 지나쳐 분탕이 될 때도 많아요."],
       ["천화앵정으로","초대 회주가 건 봉인을 완전히 풀어 오니와 수인의 힘을 되찾으려 해요. 복수가 아니라 해방이 목적이에요."]],
     you:"가면을 받고 의적의 일원이 돼요. 습격과 장난 속에서 동료들과 가까워지고, 공을 세우면 야행주를 직접 만날 수 있어요."},
-  mong:{nm:"몽환백화",hz:"夢幻百花",c:"#2f9384",race:"인간·오니",tag:"선한 야망가",
+  mong:{nm:"몽환백화",hz:"夢幻百花",c:"#2f9384",race:"인간·오니",tag:"선한 야망가",ic:"img/emblem-mong.png",
+    tale:["쉼터에 온 지 열흘 된 아이는 사흘째 같은 꿈을 꾼다고 했다. 불난 집에서 동생 손을 놓치는 꿈이었다.",
+      "꿈지기의 제자는 아이 머리맡에 앉아 손등을 두 번 토닥였다. 그날 밤 아이는 아무 꿈도 꾸지 않고 잤다.",
+      "아침에 아이의 이모가 찾아와 고맙다며 은전 몇 닢을 내밀었다. 제자는 사양하지 않았다. 비 새는 지붕을 고쳐야 했고, 내년에는 쉼터를 하나 더 열 생각이었다."],
     one:"기본적으로 선한 조직이지만, 선을 이루려면 힘이 필요하다고 믿어요.",
     rows:[["구조","요양원, 고아원, 떠돌이 쉼터를 운영해요. 인간과 오니가 함께 있는 거의 유일한 곳이에요. 정점에는 '꿈지기'라 불리는 수장이 있어요."],
       ["힘","꿈 주술. 악몽을 거두고 상처 입은 마음을 치유해요. 구원받은 사람이 많아 민심을 가장 크게 얻고 있어요."],
       ["천화앵정으로","꽃의 힘으로 금란상회를 대신할 새 질서가 되려 해요. 돈이 아니라 선의가 다스리는 세상이 이들의 야망이에요."],
       ["조직의 이익","순수한 자선만 하지는 않아요. 후원금, 영향력, 신도를 꾸준히 모으고, 목적을 위해서라면 어느 정도 타협도 해요."]],
     you:"사람을 돕는 일에서 시작해, 그 선의를 지키기 위해 힘을 쥐는 길로 나아가요."},
-  hyeol:{nm:"혈월교단",hz:"血月敎團",c:"#b8283f",race:"혼합",tag:"분탕 + 관심종자",
+  hyeol:{nm:"혈월교단",hz:"血月敎團",c:"#b8283f",race:"혼합",tag:"분탕 + 관심종자",ic:"",
+    tale:["장날 한복판에서 누가 북을 쳤다. 사람들이 돌아보니 붉은 천을 두른 여자가 수레 위에 서 있었다.",
+      "\"신목을 베면 달이 붉게 뜬다! 새 세상이 온다!\"",
+      "웃는 사람도 있었고 돌을 던지는 사람도 있었다. 여자는 이마에 돌을 맞고도 더 크게 웃었다. 그사이 수레 뒤에서는 교단 사람 몇이 꽃잎 가게 천막에 불을 붙이고 있었다.",
+      "연기가 오르자 여자는 그제야 만족한 얼굴로 수레에서 뛰어내렸다."],
     one:"앞에서 대놓고 온갖 나쁜 짓을 저지르는 이단 교단. 이 세계의 확실한 악역이에요.",
     rows:[["교리","\"천화앵정을 얻어 신목을 베면 붉은 달이 뜨고 새 세상이 온다.\" 근거 없는 예언이고, 실제로 붉은 달이 뜨는 일은 없어요. 교단은 이 말로 신도를 모아요."],
       ["구조","인간, 오니, 수인이 섞여 있어요. 교주를 정점으로, 예언에 홀린 신도와 그냥 난장판이 좋아서 온 자들이 함께 있어요."],
@@ -289,17 +328,25 @@ const F={
 const ORDER=["geum","baek","mong","hyeol"];
 const $=id=>document.getElementById(id);
 
-// 세력 탭
-$('ftabs').innerHTML=ORDER.map(k=>{const f=F[k];return `<button class="ftab" role="tab" data-k="${k}" style="--c:${f.c}" aria-selected="false"><span class="hz">${f.hz}</span><span class="nm">${f.nm}</span><span class="tag">${f.tag}</span></button>`}).join('');
-function showFaction(k){
-  const f=F[k];
-  document.querySelectorAll('.ftab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));
-  const p=$('fpanel');p.style.setProperty('--c',f.c);
-  p.innerHTML=`<div class="top"><h3>${f.nm}</h3><span class="meta">${f.hz} · 중심 종족 ${f.race}</span></div><p class="one">${f.one}</p><dl>${f.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}<dt>이 세력에 들어가면</dt><dd class="you">${f.you}</dd></dl>`;
-  p.style.animation='none';p.offsetHeight;p.style.animation='';
-}
-$('ftabs').addEventListener('click',e=>{const b=e.target.closest('.ftab');if(b)showFaction(b.dataset.k)});
-showFaction('geum');
+// 세력 엠블럼 (아이콘이 없는 세력은 글자 문장으로 대신)
+const emb=f=>f.ic?`<span class="emb" style="--m:url('${f.ic}')" role="img" aria-label="${f.nm} 문장"></span>`:`<span class="emb none" role="img" aria-label="${f.nm} 문장"></span>`;
+
+// 개요 카드
+$('erow').innerHTML=ORDER.map(k=>{const f=F[k];return `<a class="ecard" href="#f-${k}" style="--c:${f.c}">${emb(f)}<span class="hz">${f.hz}</span><span class="nm">${f.nm}</span><span class="tag">${f.tag}</span></a>`}).join('');
+
+// 세력별 섹션
+$('fsecs').innerHTML=ORDER.map((k,i)=>{const f=F[k];return `<section class="faction${i%2?' rev':''}" id="f-${k}" style="--c:${f.c}"><div class="in">
+  <div class="side">${emb(f)}<div class="hz">${f.hz}</div><div class="race">중심 종족 · ${f.race}</div></div>
+  <div>
+    <p class="eyebrow">Faction ${['I','II','III','IV'][i]}</p>
+    <h2>${f.nm}</h2>
+    <span class="tag">${f.tag}</span>
+    <p class="one" style="margin-top:16px">${f.one}</p>
+    <div class="vignette">${f.tale.map(t=>`<p>${t}</p>`).join('')}</div>
+    <dl>${f.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+    <div class="you"><b>이 세력에 들어가면</b>${f.you}</div>
+    <a class="up" href="#factions">↑ 네 세력으로</a>
+  </div></div></section>`}).join('');
 
 // 관계
 const MIKO={nm:"신목무녀",c:"#e08aa6"};
